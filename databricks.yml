@@ -1,0 +1,22 @@
+bundle:
+  name: lakehouse_sismico
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-1261314e-57ea.cloud.databricks.com
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-1261314e-57ea.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    # Em producao, descomente e ajuste a identidade de execucao:
+    # run_as:
+    #   user_name: voce@empresa.com
